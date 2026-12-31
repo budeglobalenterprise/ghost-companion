@@ -1,0 +1,45 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  updater-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run updater unit tests
+        working-directory: device
+        run: python -m unittest discover -s test -p test_update.py
+
+  host-cpp-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cJSON source for host test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcjson-dev
+          mkdir -p build/cJSON
+          curl -fsSL https://raw.githubusercontent.com/DaveGamble/cJSON/v1.7.18/cJSON.c -o build/cJSON/cJSON.c
+          curl -fsSL https://raw.githubusercontent.com/DaveGamble/cJSON/v1.7.18/cJSON.h -o build/cJSON/cJSON.h
+      - name: Build and run pack-independent brain_test
+        run: |
+          g++ -O2 -std=c++17 -Idevice/firmware/main -Ibuild/cJSON \
+            device/test/brain_test.cpp device/firmware/main/menu.cpp build/cJSON/cJSON.c \
+            -o build/brain
+          ./build/brain
+      - name: Build and run display preview renderer
+        run: |
+          g++ -O2 -std=c++17 -Idevice/firmware/main \
+            device/test/preview.cpp device/firmware/main/face.cpp device/firmware/main/menu.cpp \
+            -o build/preview
+          ./build/preview build/faces.ppm

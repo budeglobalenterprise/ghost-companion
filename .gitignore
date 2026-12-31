@@ -1,0 +1,46 @@
+# Build outputs
+/build/
+device/build/
+device/firmware/build*/
+device/firmware/managed_components/
+device/firmware/sdkconfig
+device/firmware/sdkconfig.old
+sdkconfig*
+!sdkconfig.defaults
+managed_components/
+
+# Private provisioning, backups and secrets
+pairing.bin
+pairing.bin.*
+pairing.csv
+.ghost-companion/
+box-*.bin
+pt.bin
+config/device_secrets.json
+.env
+.env.*
+*.key
+*.pem
+!device/firmware/main/anedya_ca.pem
+*.secret
+*.p12
+*.pfx
+
+# Voice packs and local models
+device/voices/*.bin
+device/voices/model/
+
+# Python / OS / editor artifacts
+__pycache__/
+*.py[cod]
+*.obj
+*.exe
+*.o
+*.elf
+*.map
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

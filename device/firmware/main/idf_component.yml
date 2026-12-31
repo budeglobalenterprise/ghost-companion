@@ -1,0 +1,8 @@
+dependencies:
+  idf: '>=5.3'
+  espressif/esp-box-3: ^3
+  espressif/esp_lcd_touch: ^1
+  espressif/icm42670: ^2.0.2
+  espressif/esp-sr: ~2.6.1
+  espressif/aht30: ^1
+  espressif/esp_audio_codec: ^2.3.0

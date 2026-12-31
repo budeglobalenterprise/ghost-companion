@@ -1,0 +1,137 @@
+# The companion's own lines, on top of those in 18_calm_ghost_buddy. Same rules as in that lines.txt.
+# After an edit: record.py, then merge.py (see README.md). It writes voices/extra.bin.
+
+[room.on]
+hear: lights on, turn on the lights, turn the lights on, light on, switch on the light
+happy | Lights on.
+calm | There. Light.
+
+[room.off]
+hear: lights off, turn off the lights, turn the lights off, light off, switch off the light
+calm | Lights off.
+calm | Off they go.
+
+[room.light]
+hear: lights, light
+calm | The light.
+
+[room.dim]
+hear: dim the lights, make it darker, less light
+calm | A little softer.
+
+[room.bright]
+hear: brighter please, make it brighter, more light
+happy | A little brighter.
+
+[room.warm]
+hear: warm light, make it warm
+calm | Warm light. Cosy.
+
+[room.white]
+hear: white light
+calm | White light.
+
+[room.blue]
+hear: blue light
+calm | Blue light.
+
+[room.green]
+hear: green light
+calm | Green light.
+
+[room.fanon]
+hear: fan on, turn on the fan, turn the fan on, switch on the fan
+happy | Fan on.
+calm | Some air for you.
+
+[room.fanoff]
+hear: fan off, turn off the fan, turn the fan off, switch off the fan
+calm | Fan off.
+
+[room.fan]
+hear: fan
+calm | The fan.
+
+[room.fan1]
+hear: fan speed one, fan on low
+calm | Fan on one.
+
+[room.fan2]
+hear: fan speed two, fan on medium
+calm | Fan on two.
+
+[room.fan3]
+hear: fan speed three, fan on high
+happy | Fan on three. Hold on to your notes.
+
+[room.faster]
+hear: faster, fan faster
+calm | Faster.
+
+[room.slower]
+hear: slower, fan slower
+calm | Slower.
+
+[room.plugon]
+hear: plug on, turn on the plug, screen on
+calm | Desk plug on.
+
+[room.plugoff]
+hear: plug off, turn off the plug, screen off
+calm | Desk plug off.
+
+[room.focus]
+hear: focus scene, focus light, work light
+calm | Clear light and a little air. Ready when you are.
+
+[room.relax]
+hear: relax scene, relax light, evening light
+calm | Soft light. You can let go now.
+
+[room.sleep]
+hear: sleep scene, bedtime light
+calm | Lights out. Sleep well.
+
+[room.alloff]
+hear: everything off, turn everything off, all off
+calm | Everything is off.
+
+# ------------------------------------------------------------------ conversation
+# Opens a conversation. Only these do, so "good morning" to a colleague does not.
+[say.ghost]
+hear: hey ghost, hello ghost, okay ghost, listen ghost
+happy | Yes? I am listening.
+calm | I am here. Tell me.
+happy | Hello. What is on your mind?
+
+[say.help]
+happy | Tap me and talk. I can switch the lights and the fan, start a focus session, set a timer, or listen when something is hard.
+
+[unheard]
+care | I did not catch that. You can say, lights on, or, help me focus.
+calm | That one got past me. Try, what can you do.
+
+[q.break]
+calm | Would you like a five minute break now?
+
+[y.break]
+happy | Good. Five minutes. Step away from the screen, and look at something far away.
+
+[n.break]
+calm | All right. Stretch your shoulders at least.
+
+[breakover]
+happy | Five minutes are over. Come back when you are ready.
+
+# ------------------------------------------------------------------ water and copying
+# Counts a glass and starts the next interval, see Day::glass().
+[say.water]
+hear: i drank water, i drank some water, i had some water, i had a glass of water
+happy | One more glass. Good.
+calm | Noted. Your head will thank you.
+love | Lovely. That is you looking after yourself.
+
+# "copy me" needs a tap first, because colleagues say it about e-mail. See needsTap() in brain.h.
+[say.copy]
+hear: copy me, copy what i say, repeat after me, say what i say
+laugh | All right, I will copy you. Say something. Say stop when you have had enough.

@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+# Generate the voice partition image only when the optional local voice sources exist.
+set(GHOST_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/..")
+set(MERGE_SCRIPT "${GHOST_ROOT}/merge.py")
+set(EXTRA_PACK "${GHOST_ROOT}/voices/extra.bin")
+set(PACK_17 "${GHOST_ROOT}/../originals/17_talking_unicorn_ghost/voices/pack.bin")
+set(PACK_18 "${GHOST_ROOT}/../originals/18_calm_ghost_buddy/voices/pack.bin")
+if(EXISTS "${MERGE_SCRIPT}" AND EXISTS "${EXTRA_PACK}" AND EXISTS "${PACK_17}" AND EXISTS "${PACK_18}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${MERGE_SCRIPT}" "${EXTRA_PACK}" "${PACK_17}" "${PACK_18}")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${MERGE_SCRIPT}"
+                    RESULT_VARIABLE pack_status)
+    if(NOT pack_status STREQUAL "0")
+        message(FATAL_ERROR "Cannot generate Ghost Companion voice pack. Check both packs under originals/ and device/voices/extra.bin.")
+    endif()
+elseif(NOT EXISTS "${GHOST_ROOT}/voices/pack.bin")
+    message(WARNING "No voice pack found (device/voices/pack.bin). Building without recorded voices; the voice partition will not be flashed.")
+endif()
+project(ghost_companion)
