@@ -6,7 +6,7 @@ Open-source **Debug build** firmware for an ESP32-S3-BOX-3 desk companion that h
 > - **Module 21** (rover control, SOS, Arcade, Red Chip, Flirt) is a **separate firmware**.
 > - The **owner dashboard** is a separate private project (commercial starter licence; excluded).
 > - **No recorded voices are bundled.** This public build compiles and runs pack-independent host tests without `device/voices/pack.bin`. See [Voice packs](#voice-packs) below.
-> - **Related repos (pending until published):** [Zeus Dogfight](https://github.com/BUDEGlobalEnterprise/zeus-dogfight) · [Ares Arcade](https://github.com/BUDEGlobalEnterprise/ares-arcade) · [Public Build Log](https://aravind-govindhasamy.github.io/gfg-codex-build-log/)
+> - **Related repos (pending until published):** [Zeus Dogfight](https://github.com/budeglobal/zeus-dogfight) · [Ares Arcade](https://github.com/budeglobal/ares-arcade) · [Public Build Log](https://aravind-govindhasamy.github.io/gfg-codex-build-log/)
 
 ![Ghost Companion faces rendered on PC by the firmware drawing code](device/assets/ghost.png)
 
